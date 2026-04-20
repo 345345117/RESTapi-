@@ -1,24 +1,22 @@
+const mongoose = require('mongoose');
 
-const mongoose= require('mongoose')
-
-
-const bookschema= new mongoose.Schema({
-    title:{type:String,
-        require:true
-
+const bookSchema = new mongoose.Schema({
+    title: {
+        type: String,
+        required: true   // fixed: was 'require'
     },
-
-    author:{type:String,
-        require:true
-        
+    author: {
+        type: String,
+        required: true   // fixed: was 'require'
     },
-    price:{type:Number,
-        requare:true
+    price: {
+        type: Number,
+        required: true   // fixed: was 'requare'
     },
-    createdAt:{
-        type:Date,
-        default:Date.now
+    createdAt: {
+        type: Date,
+        default: Date.now
     }
+});
 
-})
-module.exports=mongoose.model('Book',bookschema)
+module.exports = mongoose.model('Book', bookSchema);

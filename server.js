@@ -1,24 +1,30 @@
-const express=require('express')
-const app=express()
-// middleware
-app.use(express.json())
+require('dotenv').config(); // must be first — loads .env before anything else
 
-const bookRoutes=require('./routes/books')
-app.use('/books',bookRoutes)
+const express = require('express');
+const mongoose = require('mongoose');
 
-app.get('/',(req,res)=>{
-    res.json({message:'Book store API is runing'})
-})
+const app = express();
 
-let PORT =3000
+// Middleware
+app.use(express.json());
 
-app.listen(PORT,()=>{
-    console.log(`server running${PORT}`)
-})
+// Routes
+const bookRoutes = require('./routes/books');
+app.use('/books', bookRoutes);
 
-require('dotenv').config();
-const mongoose=require('mongoose');
+app.get('/', (req, res) => {
+    res.json({ message: 'Book store API is running' });
+});
 
-mongoose.connect(process.env.MONGO_URL).then(()=>console.log('MongoDB connected'))
-.catch((err=> console.log('DB Error:', err)))
+const PORT = process.env.PORT || 3000;
 
+// Connect to MongoDB, then start server
+mongoose
+    .connect(process.env.MONGO_URL)
+    .then(() => {
+        console.log('MongoDB connected');
+        app.listen(PORT, () => {
+            console.log(`Server running on port ${PORT}`);
+        });
+    })
+    .catch((err) => console.log('DB Error:', err));
